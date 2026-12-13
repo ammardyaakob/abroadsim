@@ -93,8 +93,8 @@ elif GameManager.current_time == GameManager.TimeOfDay.NIGHT
 elif GameManager.current_time == GameManager.TimeOfDay.LATE_NIGHT
 	You've got some free time. What would you like to do?
 	- Study
-		You pull an all nighter.
-		$> GameManager.add_pending_action(GameManager.Action.ALL_NIGHTER)
+		You pull an all nighter. Nothing seems real anymore, but you managed to catch up on some material.
+		$> GameManager.add_pending_action(GameManager.Action.STUDY)
 	- Go Out
 		You pull up the late owl squad, and get up to some shenanigans.
 		$> GameManager.add_pending_action(GameManager.Action.GO_OUT)

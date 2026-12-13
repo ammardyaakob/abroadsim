@@ -9,16 +9,16 @@ const TABLE: Dictionary = {
 		# No extra stat change beyond base drain
 	},
 	GameManager.Action.ATTEND_LECTURE: {
-		GameManager.TimeOfDay.MORNING: { "study_score": 4.0 },
-		GameManager.TimeOfDay.AFTERNOON: { "study_score": 4.0 }
+		GameManager.TimeOfDay.MORNING: { "study_score": 3.0 },
+		GameManager.TimeOfDay.AFTERNOON: { "study_score": 3.0 }
 	},
 	GameManager.Action.EAT: {
 		GameManager.TimeOfDay.EARLY_MORNING: { "hunger": 20.0 }, # Light breakfast snack
-		GameManager.TimeOfDay.MORNING: { "hunger": 40.0 },
-		GameManager.TimeOfDay.LUNCH: { "hunger": 45.0, "happiness": 2.0 },
-		GameManager.TimeOfDay.AFTERNOON: { "hunger": 30.0 },
-		GameManager.TimeOfDay.EVENING: { "hunger": 40.0 },
-		GameManager.TimeOfDay.NIGHT: { "hunger": 40.0 }
+		GameManager.TimeOfDay.MORNING: { "hunger": 35.0 },
+		GameManager.TimeOfDay.LUNCH: { "hunger": 35.0, "happiness": 2.0, "social_score": 1.0 },
+		GameManager.TimeOfDay.AFTERNOON: { "hunger": 35.0 },
+		GameManager.TimeOfDay.EVENING: { "hunger": 30.0 },
+		GameManager.TimeOfDay.NIGHT: { "hunger": 30.0 }
 	},
 	GameManager.Action.SHOWER: {
 		GameManager.TimeOfDay.EARLY_MORNING: { "hygiene": 40.0 }, # Quick morning shower
@@ -35,7 +35,7 @@ const TABLE: Dictionary = {
 		GameManager.TimeOfDay.AFTERNOON: { "study_score": 3.0 },
 		GameManager.TimeOfDay.EVENING: { "study_score": 2.0 },
 		GameManager.TimeOfDay.NIGHT: { "study_score": 1.0 },
-		GameManager.TimeOfDay.LATE_NIGHT: { "study_score": 1.0, "rest": -10.0 }
+		GameManager.TimeOfDay.LATE_NIGHT: { "study_score": 2.0, "rest": -20.0 }
 	},
 	GameManager.Action.SLEEP: {
 		GameManager.TimeOfDay.EARLY_MORNING: { "rest": 25.0 },
@@ -51,9 +51,6 @@ const TABLE: Dictionary = {
 		GameManager.TimeOfDay.AFTERNOON: { "happiness": 1.0, "social_score": 3.0 },
 		GameManager.TimeOfDay.EVENING: { "happiness": 1.0, "social_score": 3.0 },
 		GameManager.TimeOfDay.NIGHT: { "happiness": 1.0, "social_score": 3.0 },
-		GameManager.TimeOfDay.LATE_NIGHT: { "happiness": 3.0, "social_score": 3.0 }
-	},
-	GameManager.Action.ALL_NIGHTER: {
-		GameManager.TimeOfDay.LATE_NIGHT: { "study_score": 2.0, "rest": -20.0, "happiness": -2.0 }
+		GameManager.TimeOfDay.LATE_NIGHT: { "happiness": 3.0, "social_score": 3.0, "rest": -20.0 }
 	}
 }

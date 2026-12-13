@@ -11,8 +11,7 @@ enum Action {
 	SHOWER,
 	STUDY,
 	SLEEP,
-	GO_OUT,
-	ALL_NIGHTER
+	GO_OUT
 }
 
 var stats: PlayerStats = PlayerStats.new()

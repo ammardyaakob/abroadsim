@@ -40,7 +40,7 @@ elif GameManager.current_time == GameManager.TimeOfDay.MORNING
 elif GameManager.current_time == GameManager.TimeOfDay.LUNCH
 	It's lunchtime. How will you refuel?
 	- Eat out
-		You head out to grab a meal at a nearby cafe.
+		You head out to grab a meal at a nearby cafe with friends.
 		$> GameManager.add_pending_action(GameManager.Action.EAT)
 		$> GameManager.advance_time_slot()
 		$> GameManager.dialogue_main_start.emit()
@@ -85,7 +85,8 @@ elif GameManager.current_time == GameManager.TimeOfDay.NIGHT
 		You crawl into bed for a good night's sleep.
 		$> GameManager.add_pending_action(GameManager.Action.SLEEP)
 		$> GameManager.advance_time_slot()
-		$> GameManager.set_time_slot(GameManager.TimeOfDay.EARLY_MORNING)
+		$> GameManager.add_pending_action(GameManager.Action.SLEEP)
+		$> GameManager.advance_time_slot()
 		$> GameManager.dialogue_main_start.emit()
 		=> END
 	- Free Time
