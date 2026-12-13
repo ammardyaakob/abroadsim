@@ -1,6 +1,23 @@
 # game_manager.gd
 extends Node
-var bg_input_blocked = false;
+
+# Enums declared before typed variables that use them
+enum TimeOfDay { EARLY_MORNING, MORNING, LUNCH, AFTERNOON, EVENING, NIGHT, LATE_NIGHT }
+enum Action {
+	NONE,
+	SKIP_FREE_TIME,
+	ATTEND_LECTURE,
+	EAT,
+	SHOWER,
+	STUDY,
+	SLEEP,
+	GO_OUT,
+	ALL_NIGHTER
+}
+
+var stats: PlayerStats = PlayerStats.new()
+var bg_input_blocked: bool = false
+
 # An array matching the exact order of your TimeOfDay enum
 var time_labels: Array[String] = [
 	"Early Morning",
@@ -12,50 +29,15 @@ var time_labels: Array[String] = [
 	"Late Night"
 ]
 
-# Player Stats
-var study_score: int = 0:
-	set(value):
-		study_score = clamp(value, 0, 100)
-		stats_changed.emit()
-
-var social_score: int = 0:
-	set(value):
-		social_score = clamp(value, 0, 100)
-		stats_changed.emit()
-
-var happiness: int = 0:
-	set(value):
-		happiness = clamp(value, 0, 100)
-		stats_changed.emit()
-
-var hunger: float = 80:
-	set(value):
-		hunger = clamp(value, 0, 100)
-		stats_changed.emit()
-
-var rest: float = 80:
-	set(value):
-		rest = clamp(value, 0, 100)
-		stats_changed.emit()
-
-var hygiene: float = 80:
-	set(value):
-		hygiene = clamp(value, 0, 100)
-		stats_changed.emit()
-
-var money: float = 250.0:
-	set(value):
-		money = max(0.0, value) # Money can't go below 0, but can exceed 100
-		stats_changed.emit()
-
 # Friends & Attendance
 var friend_count: int = 2
 var friendship_health: float = 1.0 # Multiplier (0.5 to 1.5)
 var skips_count: int = 0
 var max_skips_allowed: int = 5 # before getting deported
 
+var pending_actions: Array[Action] = []
+
 # Time System State
-enum TimeOfDay { EARLY_MORNING, MORNING, LUNCH, AFTERNOON, EVENING, NIGHT, LATE_NIGHT }
 var current_time: TimeOfDay = TimeOfDay.EARLY_MORNING
 var current_day: int = 1
 var is_deported: bool = false
@@ -68,42 +50,85 @@ signal time_changed
 signal dialogue_free_time_start
 signal dialogue_main_start
 
-func update_stat(stat_name: String, amount: float) -> void:
-	# Adjust stats and clamp them between 0 and 100
-	set(stat_name, clamp(get(stat_name) + amount, 0, 100))
+func _ready() -> void:
+	stats.stats_changed.connect(_on_stats_changed)
+
+func _on_stats_changed() -> void:
 	stats_changed.emit()
-	
+
+## FUNCTIONS ##
+
+func update_stat(stat_name: String, amount: float) -> void:
+	var current_val = stats.get(stat_name)
+	if current_val == null:
+		push_warning("Invalid stat name: " + stat_name)
+		return
+	if current_val is int:
+		stats.set(stat_name, int(current_val + amount))
+	else:
+		stats.set(stat_name, float(current_val) + amount)
+
 func advance_time_slot() -> void:
-	print("SKIP")
-	hygiene -= 10
-	hunger -= 10
-	rest -= 10
-	
+	# Base per-slot drain
+	stats.hygiene -= 10.0
+	stats.hunger -= 10.0
+	stats.rest -= 10.0
+
+	# Apply effects for all actions queued during the *current* time slot
+	for action: Action in pending_actions:
+		_apply_action_effects(action, current_time)
+	pending_actions.clear()
+
 	if skips_count >= max_skips_allowed:
 		#trigger_deportation_ending()
 		return
-	
+
 	# Increment time slot
 	if current_time == TimeOfDay.LATE_NIGHT:
 		current_time = TimeOfDay.EARLY_MORNING
 		current_day += 1
-		update_daily_happiness() # Recalculate Hunger/Hygiene losses each new day
+		update_daily_happiness() # Recalculate wellbeing each new day
 	else:
 		current_time = (current_time + 1) as TimeOfDay
+	time_changed.emit()
+
+func _apply_action_effects(action: Action, slot: TimeOfDay) -> void:
+	var action_effects_data = load("res://data/action_values.gd")
+	if action == Action.NONE:
+		return
 	
-	time_changed.emit() # Update first
-	stats_changed.emit()
+	if not action_effects_data.TABLE.has(action):
+		return
+
+	var slot_map: Dictionary = action_effects_data.TABLE[action]
+	if not slot_map.has(slot):
+		return
+
+	var effects: Dictionary = slot_map[slot]
+	for stat_name: String in effects.keys():
+		var delta: float = float(effects[stat_name])
+		var current_val = stats.get(stat_name)
+		if current_val == null:
+			push_warning("Invalid stat name in ActionEffectsData: " + stat_name)
+			continue
+		if current_val is int:
+			stats.set(stat_name, int(current_val + delta))
+		else:
+			stats.set(stat_name, float(current_val) + delta)
 
 func update_daily_happiness() -> void:
 	# Happiness recalculation based on your rules
-	var daily_wellbeing = (rest + hunger + hygiene) / 3 / 100 * 4 # Happiness formula. 
+	var daily_wellbeing = (stats.rest + stats.hunger + stats.hygiene) / 3.0 / 100.0 * 4.0
 	# 75% average, 3 points.
-	happiness += int(daily_wellbeing * (1.0 + (friend_count * 0.05))) # friendship boost
+	stats.happiness += int(daily_wellbeing * (1.0 + (friend_count * 0.05))) # friendship boost
 
-func change_scene(pathToScene) -> void:
+func change_scene(pathToScene: String) -> void:
 	get_tree().change_scene_to_file(pathToScene)
-	
-func set_time_slot(timeOfDay) -> void:
+
+func add_pending_action(action: Action) -> void:
+	pending_actions.append(action)
+
+## DEBUG
+func set_time_slot(timeOfDay: TimeOfDay) -> void:
 	current_time = timeOfDay
 	time_changed.emit()
-	

@@ -7,10 +7,13 @@ if GameManager.current_time == GameManager.TimeOfDay.EARLY_MORNING
 	It's early in the morning. Get ready for the day?
 	- Shower and breakfast
 		You have a nice shower and a little snack for breakfast.
+		$> GameManager.add_pending_action(GameManager.Action.SHOWER)
+		$> GameManager.add_pending_action(GameManager.Action.EAT)
 		$> GameManager.advance_time_slot()
 		$> GameManager.dialogue_main_start.emit()
 		=> END
 	- Skip (Free Time)
+		$> GameManager.add_pending_action(GameManager.Action.SKIP_FREE_TIME)
 		$> GameManager.dialogue_free_time_start.emit()
 		=> END
 
@@ -21,11 +24,13 @@ elif GameManager.current_time == GameManager.TimeOfDay.MORNING
 	Morning has arrived. What would you like to do?
 	- Go to lecture
 		You head to class and attend the morning lecture.
+		$> GameManager.add_pending_action(GameManager.Action.ATTEND_LECTURE)
 		$> GameManager.advance_time_slot()
 		$> GameManager.dialogue_main_start.emit()
 		=> END
 	- Skip lecture (Free Time)
 		You decide to skip class this morning.
+		$> GameManager.add_pending_action(GameManager.Action.SKIP_FREE_TIME)
 		$> GameManager.dialogue_free_time_start.emit()
 		=> END
 
@@ -36,17 +41,13 @@ elif GameManager.current_time == GameManager.TimeOfDay.LUNCH
 	It's lunchtime. How will you refuel?
 	- Eat out
 		You head out to grab a meal at a nearby cafe.
+		$> GameManager.add_pending_action(GameManager.Action.EAT)
 		$> GameManager.advance_time_slot()
 		$> GameManager.dialogue_main_start.emit()
 		=> END
-	#- Eat cooked meal at home [if GameManager.has_cooked_food]
-	#	You eat the meal you cooked earlier in the fridge.
-	#	set GameManager.has_cooked_food = false
-	#	$> GameManager.advance_time_slot()
-	#	$> GameManager.dialogue_main_start.emit()
-	#	=> END
 	- Don't eat (Free Time)
 		You decide to skip lunch.
+		$> GameManager.add_pending_action(GameManager.Action.SKIP_FREE_TIME)
 		$> GameManager.dialogue_free_time_start.emit()
 		=> END
 
@@ -54,14 +55,16 @@ elif GameManager.current_time == GameManager.TimeOfDay.LUNCH
 # AFTERNOON
 # ==========================================
 elif GameManager.current_time == GameManager.TimeOfDay.AFTERNOON
-	It's time for afternoon lecture. 
+	It's time for afternoon lecture.
 	- Go to lecture
 		You attend your afternoon class.
+		$> GameManager.add_pending_action(GameManager.Action.ATTEND_LECTURE)
 		$> GameManager.advance_time_slot()
 		$> GameManager.dialogue_main_start.emit()
 		=> END
 	- Skip lecture (Free Time)
 		You decide to skip the afternoon lecture.
+		$> GameManager.add_pending_action(GameManager.Action.SKIP_FREE_TIME)
 		$> GameManager.dialogue_free_time_start.emit()
 		=> END
 
@@ -77,21 +80,17 @@ elif GameManager.current_time == GameManager.TimeOfDay.EVENING
 # NIGHT
 # ==========================================
 elif GameManager.current_time == GameManager.TimeOfDay.NIGHT
-	Night has fallen. Time to unwind.
+	Night has fallen. It's a good time to start sleeping.
 	- Sleep
-		You crawl into bed for a normal night's sleep.
-		#set GameManager.slept_at_night_last_night = true
+		You crawl into bed for a good night's sleep.
+		$> GameManager.add_pending_action(GameManager.Action.SLEEP)
 		$> GameManager.advance_time_slot()
+		$> GameManager.set_time_slot(GameManager.TimeOfDay.EARLY_MORNING)
 		$> GameManager.dialogue_main_start.emit()
 		=> END
-	#- Long Sleep [if GameManager.slept_at_night_last_night]
-	#	Since you slept well yesterday, you take a deep, well-rested sleep.
-	#	set GameManager.slept_at_night_last_night = true
-	#	$> GameManager.advance_time_slot()
-	#	$> GameManager.dialogue_main_start.emit()
-	#	=> END
 	- Free Time
 		You decide to stay up for now.
+		$> GameManager.add_pending_action(GameManager.Action.SKIP_FREE_TIME)
 		$> GameManager.dialogue_free_time_start.emit()
 		=> END
 
@@ -101,13 +100,14 @@ elif GameManager.current_time == GameManager.TimeOfDay.NIGHT
 elif GameManager.current_time == GameManager.TimeOfDay.LATE_NIGHT
 	It's extremely late. What do you want to do?
 	- Sleep
-		You finally call it a night and fall asleep.
-		set GameManager.slept_at_night_last_night = false
+		You finally call it a night and fall asleep. You toss and turn, thinking about how little sleep you're getting tonight. In turn you get less sleep.
+		$> GameManager.add_pending_action(GameManager.Action.SLEEP)
 		$> GameManager.advance_time_slot()
 		$> GameManager.dialogue_main_start.emit()
 		=> END
 	- Skip
-		You prepare yourself for an all-nighter.
+		You chug some Bed Bull. It's going to be a long night.
+		$> GameManager.add_pending_action(GameManager.Action.ALL_NIGHTER)
 		$> GameManager.dialogue_free_time_start.emit()
 		=> END
 

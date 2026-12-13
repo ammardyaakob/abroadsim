@@ -31,7 +31,7 @@ metadata/_custom_type_script = "uid://cqcur1rm7433g"
 [node name="MainDialogue" type="Area2D" parent="UI" unique_id=165901982]
 script = ExtResource("3_v1gob")
 dialogue_resource = ExtResource("6_v1gob")
-dialogue_cue = "DEBUG_set_time"
+dialogue_cue = "start"
 metadata/_custom_type_script = "uid://cqcur1rm7433g"
 
 [connection signal="start_game" from="World/GameStart" to="." method="_on_game_start_start_game"]
