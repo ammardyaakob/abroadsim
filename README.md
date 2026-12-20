@@ -6,3 +6,7 @@ University Abroad Point and Click Life Simulator Game
 - Points determines future end of life summary
 
 Godot 4.7.1
+
+🤖 **100% Locally Run AI** - This project uses entirely local AI (see below) for all code assistance. No cloud dependencies!
+
+**AI Model:** Ollama/qwen3.5-9b
