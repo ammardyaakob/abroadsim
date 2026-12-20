@@ -120,6 +120,11 @@ GameManager.Action.STUDY: {
 - This model is local and may have different capabilities than the standard Copilot cloud agent
 - When asked for model info, state: "I'm powered by ollama/qwen3.5-9b-bs57k"
 
+### Git Protocol (CRITICAL)
+- **NEVER commit and push unless explicitly told to do so by the user**
+- If user says "commit and push" before giving you other instructions, understand they are providing additional context, not greenlighting the push
+- Wait for explicit "commit and push" instruction after completing all tasks before making any git push
+
 ### Editing Safety (CRITICAL)
 - **Never modify more lines than requested** - carefully read file content before editing
 - **Copy exact file content** before making edits to avoid accidentally changing unrelated lines
