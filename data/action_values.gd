@@ -13,7 +13,7 @@ const TABLE: Dictionary = {
 		GameManager.TimeOfDay.AFTERNOON: { "study_score": 3.0 }
 	},
 	GameManager.Action.EAT: {
-		GameManager.TimeOfDay.EARLY_MORNING: { "hunger": 20.0 }, # Light breakfast snack
+		GameManager.TimeOfDay.EARLY_MORNING: { "hunger": 28.0 }, # Light breakfast snack
 		GameManager.TimeOfDay.MORNING: { "hunger": 35.0 },
 		GameManager.TimeOfDay.LUNCH: { "hunger": 35.0, "happiness": 2.0, "social_score": 1.0 },
 		GameManager.TimeOfDay.AFTERNOON: { "hunger": 35.0 },
@@ -21,7 +21,7 @@ const TABLE: Dictionary = {
 		GameManager.TimeOfDay.NIGHT: { "hunger": 30.0 }
 	},
 	GameManager.Action.SHOWER: {
-		GameManager.TimeOfDay.EARLY_MORNING: { "hygiene": 40.0 }, # Quick morning shower
+		GameManager.TimeOfDay.EARLY_MORNING: { "hygiene": 65.0 }, # Quick morning shower
 		GameManager.TimeOfDay.MORNING: { "hygiene": 85.0 },
 		GameManager.TimeOfDay.LUNCH: { "hygiene": 85.0 },
 		GameManager.TimeOfDay.AFTERNOON: { "hygiene": 85.0 },

@@ -1,3 +1,11 @@
-lunch out should state why happines went up
-sleep at late night should say bad sleep
-shower and breakfast little more stat increase
+# Working Notes / TODO
+
+## Current Session (Session 2)
+
+### Completed
+- [x] Late night sleep messaging: "You wake up feeling drained."
+- [x] Shower/breakfast stat increase: EAT 20→28, SHOWER 40→65 (EARLY_MORNING only)
+- [x] Model info documentation
+- [x] Key learnings integration into instructions
+- [x] Cleanup of debugging artifacts and duplicate files
+

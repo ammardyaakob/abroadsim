@@ -40,7 +40,7 @@ elif GameManager.current_time == GameManager.TimeOfDay.MORNING
 elif GameManager.current_time == GameManager.TimeOfDay.LUNCH
 	It's lunchtime. How will you refuel?
 	- Eat out
-		You head out to grab a meal at a nearby cafe with friends.
+		You head out to grab a meal at a nearby cafe with friends and feel happy from the good company.
 		$> GameManager.add_pending_action(GameManager.Action.EAT)
 		$> GameManager.advance_time_slot()
 		$> GameManager.dialogue_main_start.emit()
@@ -101,7 +101,7 @@ elif GameManager.current_time == GameManager.TimeOfDay.NIGHT
 elif GameManager.current_time == GameManager.TimeOfDay.LATE_NIGHT
 	It's extremely late. What do you want to do?
 	- Sleep
-		You finally call it a night and fall asleep. You toss and turn, thinking about how little sleep you're getting tonight. In turn you get less sleep.
+		You finally call it a night and fall asleep. But you're exhausted and sleep comes in short, fragmented bursts. You wake up feeling drained.
 		$> GameManager.add_pending_action(GameManager.Action.SLEEP)
 		$> GameManager.advance_time_slot()
 		$> GameManager.dialogue_main_start.emit()
