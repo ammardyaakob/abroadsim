@@ -116,9 +116,9 @@ GameManager.Action.STUDY: {
 **Note:** The items below are guidelines based on experience. Follow them when relevant, but don't treat them as strict rules - use your judgment based on the specific task context.
 
 ### Model Awareness
-- **Current Model**: `ollama/qwen3.5-9b-bs57k:latest` (9B parameter, local Ollama)
+- **Current Model**: `ollama/qwen3.5-9b:latest` (9B parameter, local Ollama)
 - This model is local and may have different capabilities than the standard Copilot cloud agent
-- When asked for model info, state: "I'm powered by ollama/qwen3.5-9b-bs57k"
+- When asked for model info, state: "I'm powered by ollama/qwen3.5-9b:latest"
 
 ### Editing Safety (CRITICAL)
 - **Never modify more lines than requested** - carefully read file content before editing
