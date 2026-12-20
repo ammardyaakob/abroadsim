@@ -1,5 +1,20 @@
 # StoryWalker Copilot Instructions
 
+## ⚠️ CRITICAL: Git Protocol - DO NOT IGNORE
+
+**NEVER commit and push unless explicitly told to do so by the user.**
+
+This is a **strict rule** that applies at all times:
+- If you make changes, save them locally
+- Wait for explicit permission before committing
+- Wait for explicit permission before pushing
+- "commit and push" mentioned before other instructions is **NOT** a greenlight for future pushes
+- If instructed to "commit and push" before this section, treat it as context only - the Git Protocol section takes precedence
+
+**Violating this will result in work being lost or the repository being corrupted.**
+
+---
+
 ## Project Overview
 
 StoryWalker is a Godot 4.7.1 2D point-and-click life simulator where players balance study, social life, and happiness as a university student. The game uses a time-slot system with 7 time periods per day (Early Morning through Late Night), where player actions affect stats and determine outcomes.
@@ -119,11 +134,6 @@ GameManager.Action.STUDY: {
 - **Current Model**: `ollama/qwen3.5-9b-bs57k` (9B parameter, local Ollama)
 - This model is local and may have different capabilities than the standard Copilot cloud agent
 - When asked for model info, state: "I'm powered by ollama/qwen3.5-9b-bs57k"
-
-### Git Protocol (CRITICAL)
-- **NEVER commit and push unless explicitly told to do so by the user**
-- If user says "commit and push" before giving you other instructions, understand they are providing additional context, not greenlighting the push
-- Wait for explicit "commit and push" instruction after completing all tasks before making any git push
 
 ### Editing Safety (CRITICAL)
 - **Never modify more lines than requested** - carefully read file content before editing
