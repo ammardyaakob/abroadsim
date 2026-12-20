@@ -43,7 +43,7 @@ const TABLE: Dictionary = {
 		GameManager.TimeOfDay.LUNCH: { "rest": 25.0 },
 		GameManager.TimeOfDay.AFTERNOON: { "rest": -5.0 }, # Waking up feeling worse on a fine afternoon
 		GameManager.TimeOfDay.EVENING: { "rest": 30.0 },
-		GameManager.TimeOfDay.NIGHT: { "rest": 45.0 },
+		GameManager.TimeOfDay.NIGHT: { "rest": 100.0 },
 		GameManager.TimeOfDay.LATE_NIGHT: { "rest": 35.0 }
 	},
 	GameManager.Action.GO_OUT: {
