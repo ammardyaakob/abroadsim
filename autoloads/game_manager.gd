@@ -29,6 +29,16 @@ var time_labels: Array[String] = [
 	"Late Night"
 ]
 
+var day_labels: Array[String] = [
+	"Monday",
+	"Tuesday",
+	"Wednesday",
+	"Thursday",
+	"Friday",
+	"Saturday",
+	"Sunday"
+]
+
 # Friends & Attendance
 var friend_count: int = 2
 var friendship_health: float = 1.0 # Multiplier (0.5 to 1.5)
@@ -89,14 +99,13 @@ func advance_time_slot() -> void:
 	if current_time == TimeOfDay.LATE_NIGHT:
 		current_time = TimeOfDay.EARLY_MORNING
 		current_day += 1
+		# Increment day of week, wrapping to Monday after Sunday
+		current_day_of_week += 1
+		if current_day_of_week > DayOfWeek.SUNDAY:
+			current_day_of_week = DayOfWeek.MONDAY
 		if current_day > 7:
 			current_week += 1
 			current_day = 1
-			# Increment day of week, wrapping to Monday after Sunday
-			current_day_of_week += 1
-			if current_day_of_week > DayOfWeek.SUNDAY:
-				current_day_of_week = DayOfWeek.MONDAY
-			time_changed.emit()
 		update_daily_happiness() # Recalculate wellbeing each new day
 	else:
 		current_time = (current_time + 1) as TimeOfDay

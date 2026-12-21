@@ -28,3 +28,4 @@ func _on_stats_changed(): # update stats GUI
 
 func _on_time_changed():
 	$TimeOfDay/HBoxContainer/Value.text = str(GameManager.time_labels[GameManager.current_time])
+	$DayWeek/HBoxContainer/Value.text = "%s : Week %d" % [GameManager.day_labels[GameManager.current_day_of_week], GameManager.current_week]
