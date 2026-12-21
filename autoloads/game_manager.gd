@@ -3,6 +3,7 @@ extends Node
 
 # Enums declared before typed variables that use them
 enum TimeOfDay { EARLY_MORNING, MORNING, LUNCH, AFTERNOON, EVENING, NIGHT, LATE_NIGHT }
+enum DayOfWeek { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY }
 enum Action {
 	NONE,
 	SKIP_FREE_TIME,
@@ -39,6 +40,8 @@ var pending_actions: Array[Action] = []
 # Time System State
 var current_time: TimeOfDay = TimeOfDay.EARLY_MORNING
 var current_day: int = 1
+var current_week: int = 1
+var current_day_of_week: DayOfWeek = DayOfWeek.MONDAY
 var is_deported: bool = false
 
 # Signal to update UI automatically whenever stats shift
@@ -86,6 +89,14 @@ func advance_time_slot() -> void:
 	if current_time == TimeOfDay.LATE_NIGHT:
 		current_time = TimeOfDay.EARLY_MORNING
 		current_day += 1
+		if current_day > 7:
+			current_week += 1
+			current_day = 1
+			# Increment day of week, wrapping to Monday after Sunday
+			current_day_of_week += 1
+			if current_day_of_week > DayOfWeek.SUNDAY:
+				current_day_of_week = DayOfWeek.MONDAY
+			time_changed.emit()
 		update_daily_happiness() # Recalculate wellbeing each new day
 	else:
 		current_time = (current_time + 1) as TimeOfDay
